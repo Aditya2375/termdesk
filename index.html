@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Termdesk: a semester planner you can talk to</title>
+  <meta name="description" content="Termdesk keeps your deadlines, classes and study time in your browser, and an assistant that runs on your own AI key can plan around them. An open agentic website.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#week-heading">Skip to the week</a>
+  <header class="masthead">
+    <div class="wrap masthead-in">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 11h26M10 3v5M22 3v5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9 19h6m-6 4h10" stroke="var(--flag)" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Termdesk</span>
+      </div>
+      <nav aria-label="Sections">
+        <a href="#week-heading">Week</a>
+        <a href="#deadlines-heading">Deadlines</a>
+        <a href="#assistant-heading">Assistant</a>
+        <a href="#about-heading">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Semester planner · open agentic website</p>
+        <h1 id="hero-title">Your term, on one page.<br>Plan it by asking.</h1>
+        <p class="lede">Deadlines, classes and study time live in this browser, not on a server. Open the assistant, paste a syllabus or say "I have two exams and a project", and it fills your desk and fits the work around your week.</p>
+        <div class="row">
+          <button id="sample-btn" class="btn primary" type="button">Load a sample semester</button>
+          <a class="btn" href="#assistant-heading">Ask the assistant</a>
+        </div>
+      </div>
+      <aside class="today-card" aria-label="Today">
+        <div id="today" class="today"></div>
+        <ul id="summary" class="summary"></ul>
+      </aside>
+    </section>
+
+    <p id="storage-warning" class="warn wrap" hidden>This browser blocked saving. Termdesk works for this visit, but nothing will be kept. Export before you leave.</p>
+    <p id="notice" class="notice wrap" role="status" aria-live="polite"></p>
+
+    <section class="wrap block" aria-labelledby="week-heading">
+      <div class="block-head">
+        <h2 id="week-heading">The next seven days</h2>
+        <div class="legend" aria-hidden="true"><span class="dot fixed"></span>Fixed <span class="dot study"></span>Study <span class="dot flag"></span>Due</div>
+      </div>
+      <ol id="week" class="week"></ol>
+    </section>
+
+    <section class="wrap block split" aria-labelledby="plan-heading">
+      <div>
+        <h2 id="plan-heading">Plan the work</h2>
+        <p class="muted">Termdesk spreads the hours you still need across your free time. It tells you what does not fit, instead of hiding it.</p>
+        <div class="row">
+          <button id="plan-btn" class="btn primary" type="button">Plan my week</button>
+          <button id="clear-plan-btn" class="btn" type="button">Clear planned sessions</button>
+        </div>
+        <fieldset class="settings">
+          <legend>Working hours</legend>
+          <label>From <select id="set-start" aria-label="Day starts at hour"></select></label>
+          <label>to <select id="set-end" aria-label="Day ends at hour"></select></label>
+          <label>Max study <select id="set-cap" aria-label="Maximum study hours per day"></select></label>
+        </fieldset>
+      </div>
+      <div id="plan-result" class="plan-result" aria-live="polite"></div>
+    </section>
+
+    <section class="wrap block split" aria-labelledby="deadlines-heading">
+      <div>
+        <h2 id="deadlines-heading">Deadlines</h2>
+        <ul id="tasks" class="tasks"></ul>
+        <form id="task-form" class="form" autocomplete="off">
+          <h3>Add a deadline</h3>
+          <label>What <input name="title" maxlength="80" required placeholder="Statistics assignment 3"></label>
+          <label>Course <input name="course" maxlength="80" placeholder="Statistics"></label>
+          <div class="pair">
+            <label>Due <input name="due" type="date" required></label>
+            <label>Hours left <input name="hours" type="number" min="0.5" max="60" step="0.5" value="2" required></label>
+          </div>
+          <button class="btn primary" type="submit">Add deadline</button>
+        </form>
+      </div>
+      <div>
+        <h2 id="fixed-heading">Fixed times</h2>
+        <ul id="commitments" class="tasks"></ul>
+        <form id="commit-form" class="form" autocomplete="off">
+          <h3>Add a class or meeting</h3>
+          <label>What <input name="title" maxlength="80" required placeholder="Lecture: Statistics"></label>
+          <div class="pair">
+            <label>Date <input name="date" type="date" required></label>
+            <label class="inline"><input name="repeat" type="checkbox"> Every week</label>
+          </div>
+          <div class="pair">
+            <label>Start <input name="start" type="time" value="10:00" required></label>
+            <label>End <input name="end" type="time" value="11:00" required></label>
+          </div>
+          <button class="btn primary" type="submit">Add</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant wrap block" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Termdesk</h2>
+      <p>Ask it to add deadlines from text you paste, move things, plan the week, or tell you whether a time is free. It reads and changes this desk through the same buttons you have above.</p>
+      <p class="assistant-note">Your messages and the desk's contents go to the AI provider you choose in the settings below, using your own key. Deleting something asks you first.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="wrap block about" aria-labelledby="about-heading">
+      <h2 id="about-heading">How it works</h2>
+      <div class="cols">
+        <div>
+          <h3>It is a website with a network in it</h3>
+          <p>Termdesk follows the <a href="https://github.com/cognizant-ai-labs/agentic-web">Open Agentic Web</a> specification. A public <a href="termdesk.network.json">network file</a> describes the agent. A runtime in your browser runs it. You bring the model and the key, so this site pays for nothing.</p>
+        </div>
+        <div>
+          <h3>Other agent sites can ask it, politely</h3>
+          <p>An events site's agent can ask whether you are free at 6 pm on Friday. It gets a yes or no. It never sees what else is on your desk, and your browser asks you before it answers.</p>
+        </div>
+        <div>
+          <h3>Your data stays here</h3>
+          <p>The desk is saved in this browser only. <button id="export-btn" class="linklike" type="button">Export it</button> or <button id="reset-btn" class="linklike" type="button">erase it</button> any time.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>Termdesk · MIT licence</span>
+    <a href="https://github.com/Aditya2375/termdesk">Source</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "termdesk",
+      "front_man": "termdesk_assistant",
+      "aliases": [
+        "termdesk",
+        "termdesk_assistant"
+      ],
+      "url": "termdesk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
