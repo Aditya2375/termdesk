@@ -11,7 +11,7 @@ class BridgeActions {
    * The sites allowed to ask. Exact origins with the port, never "*", because a free or
    * busy answer is about the visitor's own week.
    */
-  static CALLERS = [];
+  static CALLERS = ["https://campus-events-board.surge.sh"];
   // Add a partner site's exact origin here (for example "https://board.example") to share the
   // free or busy answer with it. Until then no other site is allowed to ask.
 
