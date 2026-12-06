@@ -26,7 +26,7 @@ Built for the Open Agentic Web Challenge.
 | UI | `index.html`, `styles.css`, `script.js` |
 | Bring your own key panel | "AI model settings" on the page. The key stays in your browser. |
 | Page actions the agent can call | `site-actions.js` |
-| Shared read for partner sites | `bridge/bridge-actions.js` (off until a caller origin is listed) |
+| Shared read for partner sites | `bridge/bridge-actions.js` (free or busy check, only for the Campus Events Board origin) |
 
 No server code. Data is saved in `localStorage` under `termdesk.v1`.
 
