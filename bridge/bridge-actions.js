@@ -6,7 +6,7 @@
 import { DeskCore } from "../js/desk-core.js";
 import { DeskStore } from "../js/desk-store.js";
 
-class BridgeActions {
+export class BridgeActions {
   /**
    * The sites allowed to ask. Exact origins with the port, never "*", because a free or
    * busy answer is about the visitor's own week.
@@ -43,7 +43,13 @@ class BridgeActions {
   /** Answer from the saved desk, with the same rule the page's own check uses. */
   static run(args) {
     const storage = typeof localStorage === "undefined" ? null : localStorage;
-    const desk = DeskStore.peek(storage) || DeskCore.blank();
+    const desk = DeskStore.peek(storage);
+    if (!desk) {
+      // Browsers keep a site's saved data apart when the site runs inside another site's page,
+      // so the bridge can see an empty desk even when the visitor has one. Saying "free" then
+      // would be a guess. Say what is true instead.
+      return { ok: false, reason: "Termdesk cannot see a saved desk from this page, so it cannot say whether the time is free. Open Termdesk and check there." };
+    }
     const result = DeskCore.isFree(desk, args.date, args.start, args.end);
     if (!result.ok) {
       return { ok: false, reason: result.reason };
