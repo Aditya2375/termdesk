@@ -264,15 +264,17 @@ export class Page {
       h("li", { class: "short" }, `${s.title}: ${s.missingHours} h will not fit${s.overdue ? " (already overdue)" : ` before ${DeskCore.label(s.due)}`}.`),
     );
     box.replaceChildren(
-      h("p", {}, p.sessions.length ? `${p.sessions.length} sessions. Applying replaces ${p.replaces} planned ones from today on.` : "Nothing to schedule."),
-      short.length ? h("ul", { class: "shortlist" }, short) : null,
-      lines.length ? h("ul", { class: "sessions" }, lines) : null,
-      h(
+      ...[
+        h("p", {}, p.sessions.length ? `${p.sessions.length} sessions. Applying replaces ${p.replaces} planned ones from today on.` : "Nothing to schedule."),
+        short.length ? h("ul", { class: "shortlist" }, short) : null,
+        lines.length ? h("ul", { class: "sessions" }, lines) : null,
+        h(
         "div",
         { class: "row" },
         h("button", { class: "btn primary", type: "button", disabled: !p.sessions.length, onclick: () => this.onApply() }, "Save this plan"),
         h("button", { class: "btn", type: "button", onclick: () => { this.pending = null; this.render(); } }, "Discard"),
       ),
+      ].filter(Boolean),
     );
   }
 
